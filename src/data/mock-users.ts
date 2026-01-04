@@ -1,0 +1,287 @@
+import type { User, Activity, ChartData, StatItem } from '@/types'
+import { Users, DollarSign, Activity as ActivityIcon, TrendingUp } from 'lucide-react'
+
+// 목 사용자 데이터
+export const mockUsers: User[] = [
+  {
+    id: '1',
+    name: '김철수',
+    email: 'chulsoo.kim@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=1',
+    role: 'admin',
+    status: 'active',
+    createdAt: new Date('2024-01-15'),
+  },
+  {
+    id: '2',
+    name: '이영희',
+    email: 'younghee.lee@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=2',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-02-20'),
+  },
+  {
+    id: '3',
+    name: '박민수',
+    email: 'minsu.park@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=3',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-03-10'),
+  },
+  {
+    id: '4',
+    name: '정수진',
+    email: 'sujin.jung@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=4',
+    role: 'user',
+    status: 'inactive',
+    createdAt: new Date('2024-03-15'),
+  },
+  {
+    id: '5',
+    name: '최동현',
+    email: 'donghyun.choi@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=5',
+    role: 'admin',
+    status: 'active',
+    createdAt: new Date('2024-04-01'),
+  },
+  {
+    id: '6',
+    name: '한지민',
+    email: 'jimin.han@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=6',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-04-10'),
+  },
+  {
+    id: '7',
+    name: '송태호',
+    email: 'taeho.song@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=7',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-04-20'),
+  },
+  {
+    id: '8',
+    name: '윤서연',
+    email: 'seoyeon.yoon@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=8',
+    role: 'user',
+    status: 'inactive',
+    createdAt: new Date('2024-05-01'),
+  },
+  {
+    id: '9',
+    name: '강민호',
+    email: 'minho.kang@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=9',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-05-15'),
+  },
+  {
+    id: '10',
+    name: '임수빈',
+    email: 'subin.lim@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=10',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-06-01'),
+  },
+  {
+    id: '11',
+    name: '오지훈',
+    email: 'jihoon.oh@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=11',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-06-10'),
+  },
+  {
+    id: '12',
+    name: '신유진',
+    email: 'yujin.shin@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=12',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-06-20'),
+  },
+  {
+    id: '13',
+    name: '황준혁',
+    email: 'junhyuk.hwang@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=13',
+    role: 'user',
+    status: 'inactive',
+    createdAt: new Date('2024-07-01'),
+  },
+  {
+    id: '14',
+    name: '조예린',
+    email: 'yerin.jo@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=14',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-07-15'),
+  },
+  {
+    id: '15',
+    name: '권도윤',
+    email: 'doyoon.kwon@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=15',
+    role: 'admin',
+    status: 'active',
+    createdAt: new Date('2024-08-01'),
+  },
+  {
+    id: '16',
+    name: '배수아',
+    email: 'sua.bae@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=16',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-08-10'),
+  },
+  {
+    id: '17',
+    name: '노현우',
+    email: 'hyunwoo.noh@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=17',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-08-20'),
+  },
+  {
+    id: '18',
+    name: '유하은',
+    email: 'haeun.yoo@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=18',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-09-01'),
+  },
+  {
+    id: '19',
+    name: '서준서',
+    email: 'junseo.seo@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=19',
+    role: 'user',
+    status: 'inactive',
+    createdAt: new Date('2024-09-15'),
+  },
+  {
+    id: '20',
+    name: '문채원',
+    email: 'chaewon.moon@example.com',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=20',
+    role: 'user',
+    status: 'active',
+    createdAt: new Date('2024-10-01'),
+  },
+]
+
+// 목 활동 데이터
+export const mockActivities: Activity[] = [
+  {
+    id: '1',
+    user: { name: '김철수', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=1' },
+    action: '새 프로젝트를 생성했습니다',
+    target: '웹 대시보드',
+    timestamp: new Date(Date.now() - 1000 * 60 * 5), // 5분 전
+  },
+  {
+    id: '2',
+    user: { name: '이영희', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=2' },
+    action: '문서를 업데이트했습니다',
+    target: '사용자 가이드',
+    timestamp: new Date(Date.now() - 1000 * 60 * 30), // 30분 전
+  },
+  {
+    id: '3',
+    user: { name: '박민수', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=3' },
+    action: '새 댓글을 작성했습니다',
+    target: '버그 리포트 #123',
+    timestamp: new Date(Date.now() - 1000 * 60 * 60), // 1시간 전
+  },
+  {
+    id: '4',
+    user: { name: '정수진', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=4' },
+    action: '팀에 합류했습니다',
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2), // 2시간 전
+  },
+  {
+    id: '5',
+    user: { name: '최동현', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=5' },
+    action: '이슈를 해결했습니다',
+    target: '성능 최적화',
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 3), // 3시간 전
+  },
+]
+
+// 월별 차트 데이터
+export const monthlyChartData: ChartData[] = [
+  { name: '1월', users: 400, revenue: 2400 },
+  { name: '2월', users: 300, revenue: 1398 },
+  { name: '3월', users: 520, revenue: 3800 },
+  { name: '4월', users: 478, revenue: 3908 },
+  { name: '5월', users: 589, revenue: 4800 },
+  { name: '6월', users: 639, revenue: 5300 },
+  { name: '7월', users: 780, revenue: 6100 },
+  { name: '8월', users: 890, revenue: 7200 },
+  { name: '9월', users: 920, revenue: 7800 },
+  { name: '10월', users: 1050, revenue: 8900 },
+  { name: '11월', users: 1180, revenue: 9600 },
+  { name: '12월', users: 1350, revenue: 11200 },
+]
+
+// 대시보드 통계 데이터
+export const dashboardStats: StatItem[] = [
+  {
+    title: '총 사용자',
+    value: '2,350',
+    description: '전체 등록 사용자 수',
+    change: 12.5,
+    changeType: 'positive',
+    icon: Users,
+  },
+  {
+    title: '총 수익',
+    value: '₩45,231,000',
+    description: '이번 달 총 수익',
+    change: 8.2,
+    changeType: 'positive',
+    icon: DollarSign,
+  },
+  {
+    title: '활성 사용자',
+    value: '1,893',
+    description: '최근 30일 활성 사용자',
+    change: -3.1,
+    changeType: 'negative',
+    icon: ActivityIcon,
+  },
+  {
+    title: '전환율',
+    value: '24.5%',
+    description: '방문자 대비 가입률',
+    change: 4.3,
+    changeType: 'positive',
+    icon: TrendingUp,
+  },
+]
+
+// 기본 사용자 (로그인 테스트용)
+export const defaultUser: User = {
+  id: '0',
+  name: '테스트 사용자',
+  email: 'test@example.com',
+  avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=default',
+  role: 'admin',
+  status: 'active',
+  createdAt: new Date(),
+}
